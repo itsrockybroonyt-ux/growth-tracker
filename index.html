@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#edf6ee">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Growth Tracker">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Growth Tracker</title>
+<style>
+:root{--bg:#f2f7f1;--card:#fff;--ink:#20392a;--muted:#6d8172;--green:#34794d;--pale:#e5f1e5;--line:#e3ebe2;--shadow:0 5px 22px #24452b0d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 0 calc(84px + env(safe-area-inset-bottom))}
+header{padding:22px 20px 16px;background:linear-gradient(145deg,#e8f4e8,#dceede);border-radius:0 0 28px 28px}
+.top{display:flex;justify-content:space-between;align-items:center}.eyebrow{font-size:11px;letter-spacing:1.2px;font-weight:700;color:#62816a}.brand{font-size:27px;font-weight:800;margin:4px 0}.sub{color:#587360;font-size:14px}.leaf{width:46px;height:46px;border-radius:16px;background:#d1e7d3;display:grid;place-items:center;font-size:25px}
+main{padding:16px;max-width:650px;margin:auto}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:17px}.stat{background:#fff;border-radius:17px;padding:12px;box-shadow:var(--shadow)}.num{font-size:25px;font-weight:800;color:var(--green)}.small{font-size:11px;color:var(--muted);margin-top:3px}
+.tabs{position:fixed;bottom:0;left:0;right:0;background:#ffffffed;backdrop-filter:blur(16px);border-top:1px solid var(--line);padding:9px 8px calc(9px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(4,1fr);z-index:5}.tab{border:0;background:none;color:#78887b;font-size:11px;padding:5px 2px;display:grid;gap:3px;justify-items:center}.tab b{font-size:20px;font-weight:500}.tab.active{color:var(--green);font-weight:800}
+.page{display:none}.page.active{display:block}.card{background:var(--card);border:1px solid var(--line);border-radius:19px;padding:16px;margin:12px 0;box-shadow:var(--shadow)}h2{font-size:18px;margin:0 0 12px}h3{font-size:15px;margin:0 0 9px}.muted{color:var(--muted);font-size:13px;line-height:1.45}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0}.pill{font-size:11px;background:var(--pale);color:var(--green);padding:6px 9px;border-radius:99px;font-weight:700}
+button,.btn{border:0;border-radius:13px;background:var(--green);color:white;font-weight:700;padding:12px 15px;font-size:14px;cursor:pointer}.secondary{background:var(--pale);color:var(--green)}.danger{background:#fff0ee;color:#a34236}.full{width:100%}
+input,select,textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;background:#fbfdfb;color:var(--ink);font:inherit;margin:5px 0 11px}textarea{min-height:80px;resize:vertical}label{font-size:12px;color:var(--muted);font-weight:700}
+.choice{display:flex;flex-wrap:wrap;gap:7px;margin:7px 0 12px}.choice button{background:#f0f5ef;color:#4d6653;padding:9px 12px}.choice button.selected{background:var(--green);color:#fff}
+.entry{padding:10px 0;border-bottom:1px solid var(--line)}.entry:last-child{border:0}.entry strong{display:block;font-size:14px}.entry span{font-size:12px;color:var(--muted)}
+.waterbar{height:10px;border-radius:20px;background:#eaf1e9;overflow:hidden}.waterfill{height:100%;background:#6da77b;width:0%;transition:width .2s}
+.check{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}.check input{width:19px;height:19px;margin:0;accent-color:var(--green)}
+.notice{background:#f1f6ed;border-radius:14px;padding:12px;color:#536d59;font-size:12px;line-height:1.45}
+.empty{color:var(--muted);font-size:13px;padding:8px 0}
+footer{text-align:center;color:#829286;font-size:11px;padding:16px}
+</style>
+</head>
+<body>
+<header>
+ <div class="top"><div><div class="eyebrow">YOUR PERSONAL WELLNESS SPACE</div><div class="brand">Growth Tracker</div><div class="sub">Small habits, one day at a time.</div></div><div class="leaf">🌿</div></div>
+ <div class="stats">
+  <div class="stat"><div class="num" id="mealCount">0</div><div class="small">Food entries</div></div>
+  <div class="stat"><div class="num" id="waterCount">0</div><div class="small">Water cups</div></div>
+  <div class="stat"><div class="num" id="habitCount">0</div><div class="small">Habits checked</div></div>
+ </div>
+</header>
+<main>
+<section class="page active" id="home">
+ <div class="card"><h2>Today at a glance</h2><div id="todayMeals" class="empty">No food entries yet. Add one in Food.</div></div>
+ <div class="card"><h2>💧 Water</h2><div class="row"><strong><span id="waterBig">0</span> cups logged</strong><span class="pill">Drink when thirsty</span></div><div class="waterbar"><div class="waterfill" id="waterFill"></div></div><div class="row"><button class="secondary" id="minusWater">−</button><button id="plusWater">+ Add a cup</button></div><p class="muted">Cup sizes vary. This is just a simple log, not a required target.</p></div>
+ <div class="card"><h2>😊 How are you feeling?</h2><div class="choice" id="moodChoices"><button>Great</button><button>Good</button><button>Okay</button><button>Tired</button></div><div class="muted">Mood: <strong id="moodValue">Not logged</strong></div></div>
+ <div class="notice">Your body is growing. Eat regularly, enjoy a variety of foods, rest, and ask a trusted adult for help if something feels wrong.</div>
+</section>
+<section class="page" id="food">
+ <div class="card"><h2>🍽️ Food diary</h2><label for="mealType">MEAL OR SNACK</label><select id="mealType"><option>Breakfast</option><option>Lunch</option><option>Dinner</option><option>Snack</option></select><label for="foodName">WHAT DID YOU EAT?</label><input id="foodName" maxlength="100" placeholder="e.g. cereal and banana"><button class="full" id="addFood">Save food entry</button></div>
+ <div class="card"><h2>Today's entries</h2><div id="foodEntries" class="empty">Nothing logged yet.</div></div>
+ <div class="card"><h2>🥦 Food variety</h2><p class="muted">Optional reminders for different kinds of foods you've enjoyed.</p><div id="foodGroups"></div></div>
+ <div class="notice">No calorie counting or weight targets here. Food is fuel for growing, learning and everyday life.</div>
+</section>
+<section class="page" id="habits">
+ <div class="card"><h2>🌱 Daily habits</h2><p class="muted">Choose what you did today. These are gentle reminders, not a score.</p><div id="habitList"></div></div>
+ <div class="card"><h2>🌙 Sleep journal</h2><label for="sleep">ABOUT HOW MUCH DID YOU SLEEP?</label><select id="sleep"><option value="">Choose</option><option>Less than 8 hours</option><option>8 hours</option><option>9 hours</option><option>10 hours</option><option>11 hours</option><option>12 hours or more</option></select></div>
+ <div class="card"><h2>🩺 Tummy check-in</h2><label for="tummy">HOW DOES YOUR STOMACH FEEL?</label><select id="tummy"><option>No discomfort</option><option>A little discomfort</option><option>Moderate discomfort</option><option>A lot of discomfort</option></select><label for="when">WHEN DID YOU NOTICE IT?</label><select id="when"><option>Not applicable</option><option>In the morning</option><option>After breakfast</option><option>After lunch</option><option>After dinner</option><option>At another time</option></select><label for="notes">NOTES (OPTIONAL)</label><textarea id="notes" maxlength="500" placeholder="Anything you want to remember..."></textarea><button class="full" id="saveCheckin">Save check-in</button><p class="muted" id="savedMsg"></p></div>
+ <div class="notice">If stomach pain keeps happening, tell a parent or guardian and ask them to help you talk with a healthcare professional.</div>
+</section>
+<section class="page" id="progress">
+ <div class="card"><h2>📊 Today's summary</h2><div id="summary"></div></div>
+ <div class="card"><h2>🔐 Your data</h2><p class="muted">Entries are saved in this browser on this device. They are not sent to an account or cloud service. Clearing Safari website data may erase them.</p><button class="secondary full" id="exportData">Export my journal</button><p></p><button class="danger full" id="clearData">Clear all app data</button></div>
+</section>
+<footer>Growth Tracker · Private device journal · No calorie goals</footer>
+</main>
+<nav class="tabs">
+ <button class="tab active" data-page="home"><b>⌂</b>Home</button>
+ <button class="tab" data-page="food"><b>♧</b>Food</button>
+ <button class="tab" data-page="habits"><b>♡</b>Habits</button>
+ <button class="tab" data-page="progress"><b>▥</b>Progress</button>
+</nav>
+<script src="app.js"></script>
+</body></html>

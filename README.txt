@@ -1,0 +1,24 @@
+GROWTH TRACKER — iPHONE WEB APP PACKAGE
+
+This package contains a small offline-first web app. It has:
+- Food and snack logging
+- Water cup log (no required target)
+- Optional food-group variety check-in
+- Gentle habit checklist
+- Sleep, mood and tummy journal
+- Local browser storage and JSON export
+- No calorie counter, calorie target, weight goal, account or analytics
+
+IMPORTANT iPHONE INSTALL NOTES
+A Progressive Web App needs to be served from an HTTPS address for its service worker and offline caching to work. These files alone cannot install themselves as a native iOS app.
+
+To install:
+1. Ask a parent/guardian to help publish these files to a private HTTPS host they control.
+2. Open that HTTPS address in Safari on the iPhone.
+3. Tap Share, then Add to Home Screen.
+4. Open it once while online. After that, the app shell can load offline.
+
+PRIVACY
+Entries are saved in Safari's local browser storage on that iPhone. They are not synced to a cloud account by this app. Anyone with access to the unlocked phone/browser may be able to access them. Clearing Safari website data can erase entries. Use Export my journal to make a backup.
+
+This is a web app, not an App Store app or a signed native iOS application. A native iOS build requires Xcode on a Mac and an Apple developer signing workflow.
