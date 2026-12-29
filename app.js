@@ -84,4 +84,30 @@ document.getElementById("savePhotoMeal").onclick = () => {
   save();
 };
 
+
+// Offline food helper: simple keyword-based guidance; no AI, network calls, or account.
+const foodHelperButton = document.getElementById("foodHelperButton");
+if (foodHelperButton) {
+  foodHelperButton.addEventListener("click", () => {
+    const field = document.getElementById("foodHelperInput");
+    const result = document.getElementById("foodHelperResult");
+    const food = (field.value || "").trim().toLowerCase();
+    if (!food) {
+      result.textContent = "Type a food first, like eggs, yogurt, rice, or an apple.";
+      return;
+    }
+    const groups = [];
+    if (/apple|banana|orange|grape|berry|berries|pear|peach|fruit/.test(food)) groups.push("fruit");
+    if (/lettuce|spinach|broccoli|carrot|corn|pea|peas|vegetable|veggie|tomato|potato/.test(food)) groups.push("vegetable");
+    if (/bread|toast|rice|pasta|oat|cereal|tortilla|noodle|cracker/.test(food)) groups.push("grain or starchy food");
+    if (/egg|chicken|turkey|beef|fish|tuna|bean|beans|lentil|tofu/.test(food)) groups.push("protein food");
+    if (/milk|yogurt|cheese|dairy/.test(food)) groups.push("dairy or dairy alternative");
+    if (/avocado|olive|oil|nut|nuts|seed|seeds/.test(food)) groups.push("food containing unsaturated fats");
+    let note = groups.length
+      ? "This may include: " + groups.join(", ") + "."
+      : "I can't confidently sort that food from its name alone.";
+    result.textContent = note + " Foods can fit more than one group. For a fuller picture, describe the ingredients and how it was prepared. This is general information, not a medical or dietary plan.";
+  });
+}
+
 render();

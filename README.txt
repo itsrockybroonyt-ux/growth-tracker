@@ -27,3 +27,7 @@ PRIVACY
 Entries are saved in Safari's local browser storage on that iPhone. They are not synced to a cloud account by this app. Anyone with access to the unlocked phone/browser may be able to access them. Clearing Safari website data can erase entries. Use Export my journal to make a backup.
 
 This is a web app, not an App Store app or a signed native iOS application. A native iOS build requires Xcode on a Mac and an Apple developer signing workflow.
+
+
+FREE OFFLINE FOOD HELPER
+This version includes a basic keyword-based food-group helper. It runs locally and makes no AI or network calls. It does not recognize foods from photos and is not an AI model. It has no subscription, API key, or usage billing.

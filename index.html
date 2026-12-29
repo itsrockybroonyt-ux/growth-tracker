@@ -60,9 +60,12 @@ footer{text-align:center;color:#829286;font-size:11px;padding:16px}
   <button class="full" id="savePhotoMeal">Add photo note to food diary</button>
   <p class="muted" id="photoMessage">The photo is only previewed here and is not uploaded or saved.</p>
  </div>
- <div class="card"><h2>🤖 AI meal assistant</h2>
-  <p class="muted">An AI assistant could help describe foods and explain general nutrition. It is not connected yet.</p>
-  <div class="ai-status"><strong>Connection needed</strong><br>Photo recognition requires a secure AI service on a trusted server. Do not paste an API key into this website or upload private photos until a parent or guardian helps set up that connection.</div>
+ <div class="card"><h2>🌿 Free food helper</h2>
+  <p class="muted">Works on this device without an account, API key, subscription, or AI service. It does not identify foods from photos.</p>
+  <label for="foodHelperInput">WHAT FOOD WOULD YOU LIKE TO LEARN ABOUT?</label>
+  <input id="foodHelperInput" type="text" maxlength="120" placeholder="Example: eggs and toast">
+  <button class="full" id="foodHelperButton">Get food information</button>
+  <div class="ai-status" id="foodHelperResult" aria-live="polite">Enter a food to see a simple food-group note and general nutrition information.</div>
  </div>
  <div class="card"><h2>🍽️ Food diary</h2><label for="mealType">MEAL OR SNACK</label><select id="mealType"><option>Breakfast</option><option>Lunch</option><option>Dinner</option><option>Snack</option></select><label for="foodName">WHAT DID YOU EAT?</label><input id="foodName" maxlength="100" placeholder="e.g. cereal and banana"><button class="full" id="addFood">Save food entry</button></div>
  <div class="card"><h2>Today's entries</h2><div id="foodEntries" class="empty">Nothing logged yet.</div></div>
