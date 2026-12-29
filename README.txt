@@ -2,6 +2,8 @@ GROWTH TRACKER — iPHONE WEB APP PACKAGE
 
 This package contains a small offline-first web app. It has:
 - Food and snack logging
+- Meal photo preview and local food-description notes
+- AI assistant section prepared for a future secure server connection (AI is not active yet)
 - Water cup log (no required target)
 - Optional food-group variety check-in
 - Gentle habit checklist
@@ -11,6 +13,9 @@ This package contains a small offline-first web app. It has:
 
 IMPORTANT iPHONE INSTALL NOTES
 A Progressive Web App needs to be served from an HTTPS address for its service worker and offline caching to work. These files alone cannot install themselves as a native iOS app.
+
+AI AND PHOTO NOTES
+The current build does not send photos to an AI or identify foods automatically. The photo is preview-only; the text description is saved locally. Real AI recognition requires a secure server-side connection configured by a parent/guardian. Never place an AI API key in app.js or other files uploaded to a public website.
 
 To install:
 1. Ask a parent/guardian to help publish these files to a private HTTPS host they control.

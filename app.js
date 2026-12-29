@@ -38,4 +38,50 @@ document.querySelectorAll("#moodChoices button").forEach(b=>b.onclick=()=>{day()
 document.getElementById("saveCheckin").onclick=()=>{const d=day();d.sleep=document.getElementById("sleep").value;d.tummy=document.getElementById("tummy").value;d.when=document.getElementById("when").value;d.notes=document.getElementById("notes").value;localStorage.setItem(KEY,JSON.stringify(db));document.getElementById("savedMsg").textContent="Check-in saved on this device.";render()};
 document.getElementById("exportData").onclick=()=>{const blob=new Blob([JSON.stringify(db,null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="growth-tracker-journal.json";a.click();URL.revokeObjectURL(a.href)};
 document.getElementById("clearData").onclick=()=>{if(confirm("Delete all Growth Tracker entries saved in this browser?")){db={};save()}};
+
+let selectedMealPhoto = null;
+const mealPhotoInput = document.getElementById("mealPhoto");
+const photoPreview = document.getElementById("photoPreview");
+if (mealPhotoInput) {
+  mealPhotoInput.addEventListener("change", () => {
+    const file = mealPhotoInput.files && mealPhotoInput.files[0];
+    if (!file) return;
+    if (!file.type.startsWith("image/")) {
+      document.getElementById("photoMessage").textContent = "Please choose an image file.";
+      return;
+    }
+    if (file.size > 8 * 1024 * 1024) {
+      mealPhotoInput.value = "";
+      selectedMealPhoto = null;
+      photoPreview.style.display = "none";
+      document.getElementById("photoMessage").textContent = "That image is over 8 MB. Choose a smaller photo.";
+      return;
+    }
+    selectedMealPhoto = file;
+    photoPreview.src = URL.createObjectURL(file);
+    photoPreview.style.display = "block";
+    document.getElementById("photoMessage").textContent = "Photo preview ready. It stays on this screen and is not uploaded.";
+  });
+}
+document.getElementById("savePhotoMeal").onclick = () => {
+  const description = document.getElementById("photoDescription").value.trim();
+  if (!selectedMealPhoto && !description) {
+    document.getElementById("photoMessage").textContent = "Choose a photo or write a short description first.";
+    return;
+  }
+  const label = description || "Meal photo added (description not provided)";
+  day().foods.push({
+    type: "Photo note",
+    name: label,
+    time: new Date().toLocaleTimeString([], {hour:"numeric",minute:"2-digit"})
+  });
+  document.getElementById("photoDescription").value = "";
+  mealPhotoInput.value = "";
+  selectedMealPhoto = null;
+  photoPreview.removeAttribute("src");
+  photoPreview.style.display = "none";
+  document.getElementById("photoMessage").textContent = "Your meal note was added to this device's food diary. The image itself was not saved.";
+  save();
+};
+
 render();

@@ -28,6 +28,9 @@ input,select,textarea{width:100%;padding:12px;border:1px solid var(--line);borde
 .notice{background:#f1f6ed;border-radius:14px;padding:12px;color:#536d59;font-size:12px;line-height:1.45}
 .empty{color:var(--muted);font-size:13px;padding:8px 0}
 footer{text-align:center;color:#829286;font-size:11px;padding:16px}
+
+.photo-preview{display:none;width:100%;max-height:230px;object-fit:contain;border-radius:14px;background:#f4f7f3;margin:5px 0 12px}
+.ai-status{background:#eef5ff;border:1px solid #dce8f7;border-radius:14px;padding:12px;color:#405a78;font-size:12px;line-height:1.5}
 </style>
 </head>
 <body>
@@ -47,6 +50,20 @@ footer{text-align:center;color:#829286;font-size:11px;padding:16px}
  <div class="notice">Your body is growing. Eat regularly, enjoy a variety of foods, rest, and ask a trusted adult for help if something feels wrong.</div>
 </section>
 <section class="page" id="food">
+ <div class="card"><h2>📸 Meal photo</h2>
+  <p class="muted">Add a photo to help you remember a meal. You can write what is in it below.</p>
+  <label for="mealPhoto">CHOOSE OR TAKE A PHOTO</label>
+  <input id="mealPhoto" type="file" accept="image/*" capture="environment">
+  <img id="photoPreview" class="photo-preview" alt="Meal photo preview">
+  <label for="photoDescription">WHAT'S IN THE PHOTO? (OPTIONAL)</label>
+  <textarea id="photoDescription" maxlength="300" placeholder="Describe the meal in your own words..."></textarea>
+  <button class="full" id="savePhotoMeal">Add photo note to food diary</button>
+  <p class="muted" id="photoMessage">The photo is only previewed here and is not uploaded or saved.</p>
+ </div>
+ <div class="card"><h2>🤖 AI meal assistant</h2>
+  <p class="muted">An AI assistant could help describe foods and explain general nutrition. It is not connected yet.</p>
+  <div class="ai-status"><strong>Connection needed</strong><br>Photo recognition requires a secure AI service on a trusted server. Do not paste an API key into this website or upload private photos until a parent or guardian helps set up that connection.</div>
+ </div>
  <div class="card"><h2>🍽️ Food diary</h2><label for="mealType">MEAL OR SNACK</label><select id="mealType"><option>Breakfast</option><option>Lunch</option><option>Dinner</option><option>Snack</option></select><label for="foodName">WHAT DID YOU EAT?</label><input id="foodName" maxlength="100" placeholder="e.g. cereal and banana"><button class="full" id="addFood">Save food entry</button></div>
  <div class="card"><h2>Today's entries</h2><div id="foodEntries" class="empty">Nothing logged yet.</div></div>
  <div class="card"><h2>🥦 Food variety</h2><p class="muted">Optional reminders for different kinds of foods you've enjoyed.</p><div id="foodGroups"></div></div>
@@ -71,4 +88,11 @@ footer{text-align:center;color:#829286;font-size:11px;padding:16px}
  <button class="tab" data-page="progress"><b>▥</b>Progress</button>
 </nav>
 <script src="app.js"></script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js").catch(() => {});
+  });
+}
+</script>
 </body></html>
